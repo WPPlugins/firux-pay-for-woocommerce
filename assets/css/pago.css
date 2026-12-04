@@ -1,0 +1,426 @@
+/**
+ * Firux Pay for WooCommerce: la caja de pago. Pensada primero para el celular (botones grandes, a todo el ancho y
+ * fáciles de tocar). Todo va dentro de .firux-pay para no chocar con el tema de la tienda.
+ */
+
+.firux-pay {
+	--fx-azul: #0742f2;
+	--fx-azul-oscuro: #0535c9;
+	--fx-navy: #191659;
+	--fx-tinta: #051726;
+	--fx-gris: #5b6374;
+	--fx-borde: #e6ecf5;
+	--fx-suave: #f4f7fb;
+	margin: 20px 0 32px;
+	color: var(--fx-tinta);
+	font-family: inherit;
+	line-height: 1.5;
+}
+
+.firux-pay *,
+.firux-pay *::before,
+.firux-pay *::after {
+	box-sizing: border-box;
+}
+
+/* Sin los márgenes del tema; cada parte pone los suyos. */
+:where(.firux-pay) p {
+	margin: 0;
+}
+
+.firux-pay .firux-pay__tarjeta {
+	position: relative;
+	max-width: 440px;
+	margin: 0 auto;
+	padding: 26px 18px 18px;
+	overflow: hidden;
+	text-align: center;
+	background: #fff;
+	border: 1px solid var(--fx-borde);
+	border-radius: 20px;
+	box-shadow: 0 12px 32px rgba(25, 22, 89, 0.08);
+}
+
+/* La franja de marca. */
+.firux-pay .firux-pay__tarjeta::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: 4px;
+	background: linear-gradient(90deg, #191659, #0742f2 55%, #66d998);
+}
+
+/* Lo que se ve según el estado del pago. */
+.firux-pay .firux-pay__esperando,
+.firux-pay .firux-pay__vencido,
+.firux-pay .firux-pay__pagado,
+.firux-pay .firux-pay__revision,
+.firux-pay .firux-pay__cerrado,
+.firux-pay .firux-pay__modo {
+	display: none;
+}
+
+.firux-pay[data-estado="pendiente"] .firux-pay__esperando,
+.firux-pay[data-estado="vencido"] .firux-pay__vencido,
+.firux-pay[data-estado="pagado"] .firux-pay__pagado,
+.firux-pay[data-estado="revision"] .firux-pay__revision,
+.firux-pay[data-estado="cerrado"] .firux-pay__cerrado,
+.firux-pay[data-metodo="qr"] .firux-pay__modo--qr,
+.firux-pay[data-metodo="llave"] .firux-pay__modo--llave {
+	display: block;
+}
+
+.firux-pay .firux-pay__eyebrow {
+	margin-bottom: 4px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--fx-azul);
+}
+
+.firux-pay .firux-pay__valor {
+	margin-bottom: 16px;
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.5px;
+	color: var(--fx-navy);
+	font-variant-numeric: tabular-nums;
+}
+
+.firux-pay .firux-pay__prueba {
+	margin: -4px 0 16px;
+	padding: 9px 12px;
+	font-size: 14px;
+	color: #92400e;
+	background: #fff7e6;
+	border: 1px solid #fde4b0;
+	border-radius: 12px;
+}
+
+/* El QR, grande y con su margen blanco (4 módulos, dentro del SVG) para que cualquier banco lo lea. */
+.firux-pay .firux-pay__qr {
+	width: 100%;
+	max-width: 272px;
+	margin: 0 auto 4px;
+	padding: 4px;
+	background: #fff;
+	border: 1px solid var(--fx-borde);
+	border-radius: 18px;
+}
+
+.firux-pay .firux-pay__qr svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.firux-pay .firux-pay__etiqueta {
+	margin-bottom: 6px;
+	font-size: 14px;
+	color: var(--fx-gris);
+}
+
+.firux-pay .firux-pay__llave {
+	margin-bottom: 14px;
+	padding: 16px 12px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+	color: var(--fx-tinta);
+	word-break: break-all;
+	background: var(--fx-suave);
+	border: 1.5px dashed #c7d4ec;
+	border-radius: 14px;
+	user-select: all;
+}
+
+.firux-pay .firux-pay__boton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 54px;
+	margin: 0;
+	padding: 14px 18px;
+	font-family: inherit;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #fff;
+	text-decoration: none;
+	cursor: pointer;
+	background: var(--fx-azul);
+	border: 0;
+	border-radius: 14px;
+	box-shadow: 0 8px 22px rgba(7, 66, 242, 0.28);
+	transition: transform 0.15s ease, background-color 0.15s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.firux-pay .firux-pay__boton:hover {
+	color: #fff;
+	background: var(--fx-azul-oscuro);
+}
+
+.firux-pay .firux-pay__boton:active {
+	transform: scale(0.98);
+}
+
+.firux-pay .firux-pay__boton:focus-visible,
+.firux-pay .firux-pay__cambiar:focus-visible,
+.firux-pay .firux-pay__alterno:focus-visible {
+	outline: 3px solid #0785f2;
+	outline-offset: 3px;
+}
+
+.firux-pay .firux-pay__boton.es-copiada {
+	background: #12a362;
+	box-shadow: 0 8px 22px rgba(18, 163, 98, 0.28);
+}
+
+.firux-pay .firux-pay__boton--simular {
+	margin-top: 14px;
+	color: var(--fx-navy);
+	background: #fff;
+	border: 1.5px solid #c7d4ec;
+	box-shadow: none;
+}
+
+.firux-pay .firux-pay__boton--simular:hover {
+	color: var(--fx-navy);
+	background: var(--fx-suave);
+}
+
+/* Los pasos, numerados. */
+.firux-pay .firux-pay__pasos {
+	margin: 18px 0 0;
+	padding: 0;
+	text-align: left;
+	list-style: none;
+	counter-reset: firux-paso;
+}
+
+.firux-pay .firux-pay__pasos li {
+	position: relative;
+	margin: 0 0 10px;
+	padding-left: 36px;
+	font-size: 15px;
+	line-height: 1.45;
+	color: #334155;
+	counter-increment: firux-paso;
+}
+
+.firux-pay .firux-pay__pasos li::before {
+	content: counter(firux-paso);
+	position: absolute;
+	top: -1px;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	font-size: 13px;
+	font-weight: 800;
+	color: var(--fx-azul);
+	background: #eef3ff;
+	border-radius: 50%;
+}
+
+.firux-pay .firux-pay__vence {
+	margin-top: 6px;
+	font-size: 14px;
+	color: var(--fx-gris);
+	font-variant-numeric: tabular-nums;
+}
+
+.firux-pay .firux-pay__cambiar {
+	display: block;
+	width: 100%;
+	min-height: 48px;
+	margin: 10px 0 0;
+	padding: 12px;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--fx-azul);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+	border-radius: 10px;
+}
+
+.firux-pay .firux-pay__alterno {
+	display: inline-block;
+	padding: 8px;
+	font-size: 13px;
+	color: var(--fx-gris);
+}
+
+.firux-pay .firux-pay__alterno[hidden],
+.firux-pay .firux-pay__cambiar[hidden],
+.firux-pay .firux-pay__vence[hidden] {
+	display: none;
+}
+
+/* Pago recibido. */
+.firux-pay .firux-pay__pagado {
+	padding: 8px 0 6px;
+	outline: none;
+}
+
+.firux-pay .firux-pay__check {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 76px;
+	height: 76px;
+	margin: 4px auto 14px;
+	color: #fff;
+	background: linear-gradient(135deg, #12a362, #2ecb8c);
+	border-radius: 50%;
+	box-shadow: 0 10px 26px rgba(18, 163, 98, 0.3);
+	animation: firux-pay-check 0.45s ease-out both;
+}
+
+.firux-pay .firux-pay__titulo {
+	margin-bottom: 6px;
+	font-size: 22px;
+	font-weight: 800;
+	line-height: 1.25;
+	color: var(--fx-navy);
+}
+
+.firux-pay .firux-pay__texto {
+	margin-bottom: 16px;
+	font-size: 15px;
+	color: var(--fx-gris);
+}
+
+.firux-pay .firux-pay__pagado .firux-pay__texto,
+.firux-pay .firux-pay__revision .firux-pay__texto,
+.firux-pay .firux-pay__cerrado .firux-pay__texto {
+	margin-bottom: 4px;
+}
+
+.firux-pay .firux-pay__aviso {
+	margin-top: 10px;
+	font-size: 14px;
+	color: var(--fx-gris);
+}
+
+.firux-pay .firux-pay__aviso:empty {
+	display: none;
+}
+
+.firux-pay .firux-pay__aviso.es-error {
+	color: #b42318;
+}
+
+.firux-pay[data-estado="pagado"] .firux-pay__aviso {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.firux-pay.es-ocupado button {
+	pointer-events: none;
+	opacity: 0.6;
+}
+
+/* Abajo, el sello de Bre-B con el logo de Firux Pay (nunca más alto que el sello). */
+.firux-pay .firux-pay__marcas {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	margin: 18px -18px -18px;
+	padding: 14px 16px;
+	background: #fbfcfe;
+	border-top: 1px solid var(--fx-borde);
+}
+
+.firux-pay .firux-pay__breb {
+	display: block;
+	width: auto;
+	height: 28px;
+	max-width: none;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+}
+
+.firux-pay .firux-pay__separador {
+	width: 1px;
+	height: 26px;
+	background: #dfe6f0;
+}
+
+.firux-pay .firux-pay__firux {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 1px;
+	color: var(--fx-tinta);
+	white-space: nowrap;
+}
+
+.firux-pay .firux-pay__firux img {
+	display: block;
+	width: auto;
+	height: 22px;
+	max-width: none;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+}
+
+@keyframes firux-pay-check {
+	from {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+	60% {
+		opacity: 1;
+		transform: scale(1.06);
+	}
+	to {
+		transform: scale(1);
+	}
+}
+
+@media (min-width: 768px) {
+	.firux-pay .firux-pay__tarjeta {
+		padding: 32px 32px 24px;
+	}
+
+	.firux-pay .firux-pay__marcas {
+		margin: 22px -32px -24px;
+	}
+
+	.firux-pay .firux-pay__qr {
+		max-width: 288px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.firux-pay .firux-pay__check {
+		animation: none;
+	}
+
+	.firux-pay .firux-pay__boton {
+		transition: none;
+	}
+}
